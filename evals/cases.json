@@ -1,0 +1,23 @@
+[
+  {"question": "What is cloud computing?", "source": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/what-is-cloud-computing.html", "expected": "Cloud computing is the on-demand delivery"},
+  {"question": "What are the six advantages of cloud computing?", "source": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html", "expected": "Trade fixed expense for variable expense"},
+  {"question": "Why does the cloud let you stop guessing capacity?", "source": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html", "expected": "Eliminate guessing on your infrastructure capacity needs"},
+  {"question": "What is a hybrid deployment?", "source": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/types-of-cloud-computing.html", "expected": "A hybrid deployment is a way to connect"},
+  {"question": "What is an Availability Zone?", "source": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/global-infrastructure.html", "expected": "Availability Zones consist of one or more discrete data centers"},
+  {"question": "How does AWS help customers with compliance?", "source": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/security-and-compliance.html", "expected": "Compliance is a shared responsibility between AWS and the customer"},
+  {"question": "What is the shared responsibility model?", "source": "https://docs.aws.amazon.com/whitepapers/latest/aws-risk-and-compliance/shared-responsibility-model.html", "expected": "Security and compliance are shared responsibilities between AWS and the customer"},
+  {"question": "Who patches the guest operating system on EC2, AWS or the customer?", "source": "https://docs.aws.amazon.com/whitepapers/latest/aws-risk-and-compliance/shared-responsibility-model.html", "expected": "assumes responsibility and management of the guest operating system"},
+  {"question": "What is Amazon EC2 used for?", "source": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/compute-services.html", "expected": "provides secure, resizable compute capacity in the cloud"},
+  {"question": "How do I run code without managing servers?", "source": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/compute-services.html", "expected": "lets you run code without provisioning or managing servers"},
+  {"question": "Which S3 storage class is for long-term archives?", "source": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/storage-services.html", "expected": "for long-term archive and digital preservation"},
+  {"question": "What is Amazon EFS?", "source": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/storage-services.html", "expected": "provides a simple, scalable, elastic file system"},
+  {"question": "What kind of database is DynamoDB?", "source": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/database.html", "expected": "is a key-value and document database"},
+  {"question": "What is the minimum passing score for the CLF-C02 exam?", "source": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02.html", "expected": "The minimum passing score is 700"},
+  {"question": "What domains does the CLF-C02 exam cover?", "source": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02.html", "expected": "Cloud Concepts (24% of scored content)"},
+  {"question": "Is AWS better than Google Cloud?", "source": null},
+  {"question": "Who founded AWS?", "source": null},
+  {"question": "What is the AWS stock price today?", "source": null},
+  {"question": "What is a good pasta recipe?", "source": null},
+  {"question": "How do I tie a tie?", "source": null},
+  {"question": "What is the capital of France?", "source": null}
+]
