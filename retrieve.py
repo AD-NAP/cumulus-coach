@@ -1,19 +1,19 @@
 import chromadb
 
-_col = None  # opened on the first retrieve() call, not at import
+COLLECTION = "aws_docs"
+_cols = {}  # collection name -> opened collection, filled on first use, not at import
 
 
-def get_col():
-    """Open the aws_docs collection once and reuse it. Fails loudly if ingest.py hasn't been run."""
-    global _col
-    if _col is None:
+def get_col(name=COLLECTION):
+    """Open a collection once and reuse it. Fails loudly if ingest.py hasn't been run for it."""
+    if name not in _cols:
         client = chromadb.PersistentClient("./data")
-        _col = client.get_collection(name="aws_docs")
-    return _col
+        _cols[name] = client.get_collection(name=name)
+    return _cols[name]
 
 
-def retrieve(query, k=3):
-    answer = get_col().query(query_texts=query, n_results=k)
+def retrieve(query, k=3, collection=COLLECTION):
+    answer = get_col(collection).query(query_texts=query, n_results=k)
     result = []
     for text, metadata , distance in zip(answer["documents"][0], answer["metadatas"][0], answer["distances"][0]):
         result.append({"text": text, "source": metadata.get("source"), "distance": distance})

@@ -58,16 +58,30 @@ def store_chunk(chunks, url, col):
         metadatas=source_list
     )
 
+def collection_name(size):
+    """500 is the default the app uses. Other sizes get their own collection, so experiments never touch it."""
+    return "aws_docs" if size == 500 else f"aws_docs_{size}"
+
+
 if __name__ == "__main__":
+    import argparse
+    parser = argparse.ArgumentParser(description="Fetch, chunk and store the AWS docs in Chroma.")
+    parser.add_argument("--size", type=int, default=500, help="words per chunk")
+    parser.add_argument("--overlap", type=int, default=50, help="words shared by neighbouring chunks")
+    args = parser.parse_args()
+
+    texts = {url: fetch_text(url) for url in URLS}   # fetch everything first: a failed page leaves the old data alone
+
     client = chromadb.PersistentClient(path="./data")
-    col = client.get_or_create_collection(name="aws_docs")
+    name = collection_name(args.size)
+    if name in [c.name for c in client.list_collections()]:
+        client.delete_collection(name)   # start empty: no stale chunks from an earlier chunk size
+    col = client.create_collection(name=name)
 
     total_chunks = 0
-    for url in URLS:
-        clean_text = fetch_text(url)
-        chunk_list = chunk_words(clean_text)
+    for url, clean_text in texts.items():
+        chunk_list = chunk_words(clean_text, size=args.size, overlap=args.overlap)
         total_chunks += len(chunk_list)
         store_chunk(chunk_list, url, col)
 
-    print(col.count())
-    print(total_chunks)
+    print(f"{name}: {total_chunks} chunks produced, {col.count()} stored")

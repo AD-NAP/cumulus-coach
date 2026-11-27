@@ -1,4 +1,4 @@
-from ingest import chunk_words
+from ingest import chunk_words, collection_name
 
 
 def test_empty_text_gives_no_chunks():
@@ -30,3 +30,11 @@ def test_default_size_and_overlap():
     chunks = chunk_words(text)
     assert len(chunks) == 3
     assert [len(c.split()) for c in chunks] == [500, 500, 100]
+
+
+def test_default_size_keeps_the_app_collection():
+    assert collection_name(500) == "aws_docs"
+
+
+def test_other_sizes_get_their_own_collection():
+    assert collection_name(200) == "aws_docs_200"

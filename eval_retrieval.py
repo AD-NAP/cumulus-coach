@@ -56,7 +56,14 @@ def rate(part, whole):
 
 
 if __name__ == "__main__":
-    report = evaluate(load_cases())
+    import argparse
+    parser = argparse.ArgumentParser(description="Score retrieval against evals/cases.json.")
+    parser.add_argument("--collection", default="aws_docs", help="for example aws_docs_200 after ingest.py --size 200")
+    parser.add_argument("--k", type=int, default=K, help="chunks retrieved per question")
+    args = parser.parse_args()
+
+    print(f"collection {args.collection}, k={args.k}\n")
+    report = evaluate(load_cases(), retrieve_fn=lambda q, k: retrieve(q, k=k, collection=args.collection), k=args.k)
     for r in report["results"]:
         if r["on_topic"]:
             label = ("chunk" if r["chunk_hit"] else "page" if r["passed"] else "MISS") + (" CUT" if r["refused"] else "")
