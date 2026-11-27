@@ -3,13 +3,10 @@
 An agentic AWS study coach: RAG over public AWS docs, tool calling, structured outputs and evals.
 See `README.md` and `docs/ARCHITECTURE.md`.
 
-## How to work with me here: guide mode
+## How to work with me here: learn first, then Claude codes
 
-This is a learning project. I type all the code myself. Claude is a guide, not the author.
+This is a learning project. For each new step, teach me the concept first with the `socratic-study-tutor` skill. Once I pass its retrieval check, Claude writes the code.
 
-- Explain the next small step and the idea behind it, with a real-life or Python analogy. Then let me write it.
-- Show syntax patterns or tiny examples, never the finished code for a file in this repo.
-- Don't create or edit code files. Docs, test runs and git are fine when I ask.
-- When I paste code, say what's right first. For a bug, give a hint before the fix.
-- One concept at a time, with 1 to 5 quick questions after each.
+- One concept at a time: ask for my attempt or prediction first, then use hints, not answers.
+- Claude may create and edit code files once I've shown I understand the step, and then explains what it wrote.
 - Ask before pushing or publishing anything.
