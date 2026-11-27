@@ -64,3 +64,10 @@ def test_cases_file_is_valid():
         else:
             assert set(case) == {"question", "source", "expected"}
             assert len(case["expected"].split()) < 50  # shorter than the chunk overlap, so never split
+
+
+def test_every_expected_source_is_ingested():
+    from ingest import URLS
+    for case in load_cases():
+        if case["source"] is not None:
+            assert case["source"] in URLS, case["question"]

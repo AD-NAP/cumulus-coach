@@ -8,7 +8,7 @@ URLS = [
     "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/types-of-cloud-computing.html",
     "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/global-infrastructure.html",
     "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/security-and-compliance.html",
-    "https://docs.aws.amazon.com/whitepapers/latest/aws-risk-and-compliance/shared-responsibility-model.html",
+    "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/shared-responsibility.html",
     "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/compute-services.html",
     "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/storage-services.html",
     "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/database.html",
